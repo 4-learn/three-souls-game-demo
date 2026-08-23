@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-      # TODO(merge 前必刪)：這條只是為了讓 PR #2 能有線上預覽。
-      # 保留下去的話，任何 feature branch 推上來都會蓋掉正式 Pages。
-      - pm/three-souls-vertical-slice
   workflow_dispatch:
 
 permissions:

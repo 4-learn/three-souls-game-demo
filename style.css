@@ -297,6 +297,25 @@ h1 span {
   line-height: 1.9;
 }
 
+/* 返照堂本來下半頁是空的。鋪一層地板跟燭光，畫面才站得住。 */
+.hall-scene {
+  position: relative;
+}
+
+.hall-scene::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  height: 30vh;
+  content: "";
+  border-top: 1px solid rgba(182, 154, 98, 0.14);
+  background:
+    linear-gradient(to top, rgba(10, 12, 19, 0.96) 0 55%, transparent),
+    radial-gradient(ellipse at 50% 100%, rgba(182, 154, 98, 0.12), transparent 62%);
+}
+
 .hall-layout {
   display: grid;
   grid-template-columns: minmax(12rem, 0.8fr) minmax(14rem, 1fr) minmax(16rem, 1.2fr);
@@ -396,29 +415,37 @@ h1 span {
 }
 
 .mirror-whisper {
-  color: #606471;
-  font-size: 0.7rem;
-  letter-spacing: 0.35em;
+  color: #97909e;
+  font-size: 1rem;
+  letter-spacing: 0.55em;
   writing-mode: vertical-rl;
+  /* 一點微光，讓字像浮在鏡面上而不是刻在上面。 */
+  text-shadow: 0 0 1.4rem rgba(216, 183, 97, 0.28);
 }
 
+/* 兩條紅線把銅鏡吊在半空。左右角度一樣大，才看得出是刻意綁上去的。 */
 .red-thread {
   position: absolute;
+  top: 1.5rem;
   z-index: -1;
-  width: 13rem;
+  width: 9rem;
   height: 1px;
-  background: var(--blood);
-  box-shadow: 0 0 0.7rem rgba(184, 71, 85, 0.5);
+  box-shadow: 0 0 0.7rem rgba(184, 71, 85, 0.45);
 }
 
 .thread-left {
-  left: -2rem;
-  transform: rotate(23deg);
+  left: 0;
+  /* 以靠鏡子的那端為軸心轉，外側那端才會往上翹。 */
+  transform-origin: right center;
+  transform: rotate(-20deg);
+  background: linear-gradient(to right, transparent, var(--blood));
 }
 
 .thread-right {
-  right: -2rem;
-  transform: rotate(-18deg);
+  right: 0;
+  transform-origin: left center;
+  transform: rotate(20deg);
+  background: linear-gradient(to left, transparent, var(--blood));
 }
 
 .lamp-grid {
@@ -526,6 +553,8 @@ h1 span {
 
 .clue {
   position: absolute;
+  /* 家具要蓋在魄影前面，尸狗才會像躲在床後面。 */
+  z-index: 2;
   border: 0;
   background: transparent;
   cursor: pointer;
@@ -637,18 +666,47 @@ h1 span {
   box-shadow: 0 0.8rem 1.5rem rgba(0, 0, 0, 0.38);
 }
 
+/* 尸狗躲在床後面，只有肩膀以上探得出來。
+   故事說「床後的黑影抬起耳朵」，所以位置壓在床的範圍內。 */
 .dog-shadow {
   position: absolute;
-  right: 21%;
-  bottom: 3%;
+  right: 24%;
+  bottom: 24%;
+  z-index: 1;
   width: 8rem;
-  height: 9rem;
-  border-radius: 50% 50% 30% 30%;
+  height: 7rem;
+  border-radius: 42% 42% 0 0;
   background: #030305;
   opacity: 0;
   transform: translateY(2rem);
   transition: opacity 1.4s ease, transform 1.4s ease;
-  box-shadow: 0 0 3rem rgba(0, 0, 0, 0.8);
+  box-shadow: 0 0 4rem 1.2rem rgba(0, 0, 0, 0.85);
+}
+
+/* 頭 */
+.dog-shadow::before {
+  position: absolute;
+  bottom: 6.2rem;
+  left: 1.5rem;
+  width: 5rem;
+  height: 4.1rem;
+  content: "";
+  border-radius: 48% 48% 38% 38%;
+  background: #030305;
+}
+
+/* 口鼻。狗跟貓的差別就在這一截。 */
+.dog-shadow::after {
+  position: absolute;
+  bottom: 5.35rem;
+  left: 2.55rem;
+  width: 2.9rem;
+  height: 2.1rem;
+  content: "";
+  border-radius: 42% 42% 55% 55%;
+  background:
+    radial-gradient(circle at 50% 72%, #2a171b 0 0.22rem, transparent 0.25rem),
+    #0a090c;
 }
 
 .dog-shadow.visible {
@@ -656,24 +714,24 @@ h1 span {
   transform: translateY(0);
 }
 
+/* 耳朵向外張，保留警戒感，也避免輪廓看起來像貓。 */
 .dog-ear {
   position: absolute;
-  top: -2.2rem;
-  width: 3rem;
-  height: 4rem;
+  bottom: 6.9rem;
+  width: 1.9rem;
+  height: 3.2rem;
+  border-radius: 65% 35% 70% 40%;
   background: #030305;
 }
 
 .left-ear {
-  left: 0.2rem;
-  transform: rotate(-20deg);
-  clip-path: polygon(15% 0, 100% 100%, 0 80%);
+  left: 0.45rem;
+  transform: rotate(10deg);
 }
 
 .right-ear {
-  right: 0.2rem;
-  transform: rotate(20deg);
-  clip-path: polygon(85% 0, 100% 80%, 0 100%);
+  right: 0.45rem;
+  transform: rotate(-10deg) scaleX(-1);
 }
 
 .dog-eye,
@@ -687,15 +745,19 @@ h1 span {
 }
 
 .dog-eye {
-  top: 2.7rem;
+  top: auto;
+  bottom: 8.3rem;
+  width: 0.42rem;
+  height: 0.26rem;
+  opacity: 0.85;
 }
 
 .dog-eye.left-eye {
-  left: 2.4rem;
+  left: 2.7rem;
 }
 
 .dog-eye.right-eye {
-  right: 2.4rem;
+  right: 2.7rem;
 }
 
 .story-card {
@@ -982,13 +1044,18 @@ footer {
     width: 13rem;
   }
 
+  .bed-shape::before {
+    right: auto;
+    left: 1rem;
+  }
+
   .clue-letter {
     bottom: 45%;
-    left: 58%;
+    left: 36%;
   }
 
   .dog-shadow {
-    right: 25%;
+    right: 5%;
   }
 
   .story-card {
