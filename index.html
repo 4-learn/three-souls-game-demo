@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="《幽精館：三魂失序》東方幽玄哥德互動敘事 Demo">
+  <title>幽精館：三魂失序</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="mist mist-one"></div>
+  <div class="mist mist-two"></div>
+
+  <header class="top-bar">
+    <a class="brand" href="#" aria-label="回到遊戲封面">
+      <img src="assets/soul-seal.svg" alt="" width="32" height="32">
+      <span>幽精館</span>
+    </a>
+    <button id="resetButton" class="text-button" type="button">重新開始</button>
+  </header>
+
+  <main>
+    <section id="coverScene" class="scene cover-scene active" aria-labelledby="gameTitle">
+      <div class="cover-frame">
+        <p class="eyebrow">東方幽玄哥德互動短篇</p>
+        <h1 id="gameTitle">幽精館<span>三魂失序</span></h1>
+        <div class="seal-mark" aria-hidden="true">魂</div>
+        <p class="prologue">子夜之後，名字尚在，<br>人卻遺失了一部分。</p>
+        <button id="startButton" class="primary-button" type="button">
+          <span>推門入館</span>
+        </button>
+        <p class="content-note">唯美微恐怖 · 無突然驚嚇 · 約 5 分鐘</p>
+      </div>
+    </section>
+
+    <section id="hallScene" class="scene hall-scene" aria-labelledby="hallTitle">
+      <div class="scene-heading">
+        <p class="eyebrow">第一幕</p>
+        <h2 id="hallTitle">返照堂</h2>
+        <p>無面的銅鏡立在堂中。三盞魂燈，只剩一盞還記得微光。</p>
+      </div>
+
+      <div class="hall-layout">
+        <aside class="soul-panel" aria-label="三魂狀態">
+          <p class="panel-label">三魂狀態</p>
+          <div class="soul-meter">
+            <div class="meter-title"><span>胎光</span><strong id="taiguangValue">50</strong></div>
+            <div class="meter-track"><span id="taiguangBar" class="meter-fill taiguang-fill"></span></div>
+            <small>生命 · 直覺 · 本能</small>
+          </div>
+          <div class="soul-meter">
+            <div class="meter-title"><span>爽靈</span><strong id="shuanglingValue">50</strong></div>
+            <div class="meter-track"><span id="shuanglingBar" class="meter-fill shuangling-fill"></span></div>
+            <small>知覺 · 思考 · 判斷</small>
+          </div>
+          <div class="soul-meter">
+            <div class="meter-title"><span>幽精</span><strong id="youjingValue">50</strong></div>
+            <div class="meter-track"><span id="youjingBar" class="meter-fill youjing-fill"></span></div>
+            <small>情感 · 欲望 · 依戀</small>
+          </div>
+        </aside>
+
+        <div class="mirror-stage" aria-hidden="true">
+          <div class="red-thread thread-left"></div>
+          <div class="bronze-mirror">
+            <div class="mirror-face">
+              <span class="mirror-whisper">不見其人</span>
+            </div>
+          </div>
+          <div class="red-thread thread-right"></div>
+        </div>
+
+        <div class="lamp-grid" aria-label="三盞魂燈">
+          <button class="soul-lamp awake" data-room="taiguang" type="button">
+            <span class="flame" aria-hidden="true"></span>
+            <strong>胎光</strong>
+            <small>微光仍在</small>
+          </button>
+          <button class="soul-lamp sleeping" data-room="shuangling" type="button">
+            <span class="flame" aria-hidden="true"></span>
+            <strong>爽靈</strong>
+            <small>尚未甦醒</small>
+          </button>
+          <button class="soul-lamp sleeping" data-room="youjing" type="button">
+            <span class="flame" aria-hidden="true"></span>
+            <strong>幽精</strong>
+            <small>尚未甦醒</small>
+          </button>
+        </div>
+      </div>
+      <p id="hallMessage" class="scene-message" aria-live="polite">選一盞魂燈，沿著它的光前行。</p>
+    </section>
+
+    <section id="roomScene" class="scene room-scene" aria-labelledby="roomTitle">
+      <div class="room-topline">
+        <button id="backToHallButton" class="text-button" type="button">← 返回返照堂</button>
+        <p><span id="clueCount">0</span> / 3 線索</p>
+      </div>
+
+      <div class="scene-heading room-heading">
+        <p class="eyebrow">胎光室</p>
+        <h2 id="roomTitle">不要睡著</h2>
+        <p>窗縫灌進潮冷的風。床下有人呼吸，桌上的舊信被翻到最後一頁。</p>
+      </div>
+
+      <div class="room-illustration">
+        <button class="clue clue-window" data-clue="window" type="button">
+          <span class="window-shape" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="clue-label">關不緊的窗</span>
+        </button>
+        <button class="clue clue-bed" data-clue="bed" type="button">
+          <span class="bed-shape" aria-hidden="true"><i></i></span>
+          <span class="clue-label">床底的呼吸</span>
+        </button>
+        <button class="clue clue-letter" data-clue="letter" type="button">
+          <span class="letter-shape" aria-hidden="true">勿<br>眠</span>
+          <span class="clue-label">反覆寫過的信</span>
+        </button>
+        <div id="dogShadow" class="dog-shadow" aria-hidden="true">
+          <span class="dog-ear left-ear"></span>
+          <span class="dog-ear right-ear"></span>
+          <span class="dog-eye left-eye"></span>
+          <span class="dog-eye right-eye"></span>
+        </div>
+      </div>
+
+      <div id="clueText" class="story-card" aria-live="polite">
+        <p class="card-kicker">調查房間</p>
+        <p>點擊窗戶、床底或舊信，找出這個房間為何不肯入睡。</p>
+      </div>
+    </section>
+
+    <section id="choiceScene" class="scene choice-scene" aria-labelledby="choiceTitle">
+      <div class="shadow-portrait" aria-hidden="true">
+        <span class="portrait-eye left-eye"></span>
+        <span class="portrait-eye right-eye"></span>
+      </div>
+      <div class="choice-card">
+        <p class="eyebrow">七魄之一 · 尸狗</p>
+        <h2 id="choiceTitle">「只要我一直警戒，<br>壞事就不會再次發生。」</h2>
+        <p>它伏在門後，不肯入睡。它究竟是在保護主人，還是在囚禁主人？</p>
+        <div class="choice-list">
+          <button class="choice-button" data-choice="protect" type="button">
+            <strong>承認它曾經保護主人</strong>
+            <span>恐懼不是敵人，但它也需要休息。</span>
+          </button>
+          <button class="choice-button" data-choice="release" type="button">
+            <strong>解開門上的紅線</strong>
+            <span>沒有任何守護，值得用永遠的囚禁交換。</span>
+          </button>
+        </div>
+        <p class="fiction-note">※ 尸狗與心理意義的連結為本遊戲創作，不是心理診斷。</p>
+      </div>
+    </section>
+
+    <section id="endingScene" class="scene ending-scene" aria-labelledby="endingTitle">
+      <div class="ending-lamp" aria-hidden="true"><span class="flame"></span></div>
+      <p class="eyebrow">短章終</p>
+      <h2 id="endingTitle">胎光復燃</h2>
+      <p id="endingText" class="ending-text"></p>
+      <div class="ending-stats">
+        <span>胎光 <strong id="endingTaiguang">50</strong></span>
+        <span>爽靈 <strong id="endingShuangling">50</strong></span>
+        <span>幽精 <strong id="endingYoujing">50</strong></span>
+      </div>
+      <blockquote>你沒有消滅恐懼。你只是讓它知道，天快亮了。</blockquote>
+      <button id="playAgainButton" class="primary-button" type="button">再次入館</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>本作品取材自民間信仰意象；故事詮釋屬遊戲創作。</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
