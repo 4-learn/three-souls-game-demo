@@ -32,7 +32,7 @@
         <button id="startButton" class="primary-button" type="button">
           <span>推門入館</span>
         </button>
-        <p class="content-note">唯美微恐怖 · 無突然驚嚇 · 約 5 分鐘</p>
+        <p class="content-note">唯美微恐怖 · 無突然驚嚇 · 約 10 分鐘</p>
       </div>
     </section>
 
@@ -156,6 +156,55 @@
       </div>
     </section>
 
+    <section id="aftermathScene" class="scene aftermath-scene" aria-labelledby="aftermathTitle">
+      <div id="aftermathMark" class="aftermath-mark" aria-hidden="true"></div>
+      <div class="story-card aftermath-card">
+        <p class="eyebrow">尸狗 · 餘波</p>
+        <h2 id="aftermathTitle"></h2>
+        <p id="aftermathText"></p>
+        <button id="aftermathActionButton" class="choice-button aftermath-action" type="button">
+          <strong id="aftermathActionTitle"></strong>
+          <span id="aftermathActionHint"></span>
+        </button>
+        <p id="aftermathResult" class="aftermath-result" aria-live="polite"></p>
+        <button id="aftermathContinueButton" class="primary-button" type="button" hidden>返回返照堂</button>
+      </div>
+    </section>
+
+    <section id="branchRoomScene" class="scene branch-room-scene" aria-labelledby="branchRoomTitle">
+      <div class="room-topline">
+        <button id="branchBackButton" class="text-button" type="button">← 返回返照堂</button>
+        <p><span id="branchClueCount">0</span> / 3 線索</p>
+      </div>
+
+      <div class="scene-heading room-heading">
+        <p id="branchRoomEyebrow" class="eyebrow"></p>
+        <h2 id="branchRoomTitle"></h2>
+        <p id="branchRoomIntro"></p>
+      </div>
+
+      <div class="branch-room-illustration">
+        <button class="branch-clue branch-clue-one" data-branch-clue="0" type="button">
+          <span class="branch-object" aria-hidden="true"></span>
+          <span class="clue-label"></span>
+        </button>
+        <button class="branch-clue branch-clue-two" data-branch-clue="1" type="button">
+          <span class="branch-object" aria-hidden="true"></span>
+          <span class="clue-label"></span>
+        </button>
+        <button class="branch-clue branch-clue-three" data-branch-clue="2" type="button">
+          <span class="branch-object" aria-hidden="true"></span>
+          <span class="clue-label"></span>
+        </button>
+      </div>
+
+      <div class="story-card branch-story-card" aria-live="polite">
+        <p id="branchStoryTitle" class="card-kicker"></p>
+        <p id="branchStoryText" class="card-body"></p>
+        <button id="finishBranchButton" class="primary-button" type="button" hidden>收回魂光</button>
+      </div>
+    </section>
+
     <section id="endingScene" class="scene ending-scene" aria-labelledby="endingTitle">
       <div class="ending-lamp" aria-hidden="true"><span class="flame"></span></div>
       <p class="eyebrow">短章終</p>
@@ -166,7 +215,7 @@
         <span>爽靈 <strong id="endingShuangling">50</strong></span>
         <span>幽精 <strong id="endingYoujing">50</strong></span>
       </div>
-      <blockquote>你沒有消滅恐懼。你只是讓它知道，天快亮了。</blockquote>
+      <blockquote id="endingQuote"></blockquote>
       <button id="playAgainButton" class="primary-button" type="button">再次入館</button>
     </section>
   </main>

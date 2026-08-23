@@ -270,6 +270,8 @@ h1 span {
 .hall-scene,
 .room-scene,
 .choice-scene,
+.aftermath-scene,
+.branch-room-scene,
 .ending-scene {
   align-content: center;
 }
@@ -282,6 +284,7 @@ h1 span {
 
 .scene-heading h2,
 .choice-card h2,
+.aftermath-card h2,
 .ending-scene h2 {
   margin-bottom: 1rem;
   color: var(--gold-pale);
@@ -505,6 +508,25 @@ h1 span {
   border-radius: 50%;
   background: #3e4050;
   box-shadow: none;
+  animation: none;
+}
+
+.soul-lamp.completed {
+  border-color: rgba(182, 154, 98, 0.14);
+  background: rgba(8, 9, 14, 0.55);
+}
+
+.soul-lamp.completed strong,
+.soul-lamp.completed small {
+  color: #928c82;
+}
+
+.completed .flame {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: #76684d;
+  box-shadow: 0 0 1rem rgba(182, 154, 98, 0.25);
   animation: none;
 }
 
@@ -884,6 +906,257 @@ h1 span {
   line-height: 1.6;
 }
 
+.choice-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+  transform: none;
+}
+
+.aftermath-scene {
+  grid-template-columns: minmax(14rem, 0.75fr) minmax(20rem, 1.25fr);
+  gap: clamp(2rem, 7vw, 7rem);
+  align-items: center;
+  width: min(66rem, 100%);
+  margin: 0 auto;
+}
+
+.aftermath-mark {
+  position: relative;
+  width: 18rem;
+  height: 22rem;
+  margin: 0 auto;
+  filter: drop-shadow(0 1.5rem 3rem rgba(0, 0, 0, 0.75));
+}
+
+/* 守護路線是一枚翻到正面的舊名牌。 */
+.aftermath-mark.protect-route::before {
+  position: absolute;
+  top: 5rem;
+  left: 4rem;
+  display: grid;
+  width: 10rem;
+  height: 6rem;
+  place-items: center;
+  content: "守門者";
+  border: 0.45rem double #7789a5;
+  color: #b6c2d2;
+  background: #111722;
+  transform: rotate(-4deg);
+  font-size: 1.3rem;
+  letter-spacing: 0.4em;
+  box-shadow: inset 0 0 2rem #05070b, 0 0 3rem rgba(118, 149, 184, 0.18);
+}
+
+.aftermath-mark.protect-route::after {
+  position: absolute;
+  top: -1rem;
+  left: 8.9rem;
+  width: 1px;
+  height: 7rem;
+  content: "";
+  background: linear-gradient(#7789a5, #252c39);
+  box-shadow: -0.4rem 0.5rem 0 -0.3rem #7789a5, 0.4rem 1rem 0 -0.3rem #7789a5;
+}
+
+/* 解線路線讓紅線垂進一只沒有聲音的空鈴。 */
+.aftermath-mark.release-route::before {
+  position: absolute;
+  top: 7rem;
+  left: 5rem;
+  width: 8rem;
+  height: 8rem;
+  content: "";
+  border: 0.35rem double #856a47;
+  border-radius: 50% 50% 18% 18%;
+  background: radial-gradient(circle at 50% 20%, #2a2021, #08080c 68%);
+  clip-path: polygon(22% 0, 78% 0, 100% 85%, 68% 100%, 32% 100%, 0 85%);
+  box-shadow: inset 0 0 2rem #020204, 0 0 3rem rgba(184, 71, 85, 0.2);
+}
+
+.aftermath-mark.release-route::after {
+  position: absolute;
+  top: -2rem;
+  left: 9rem;
+  width: 1px;
+  height: 12rem;
+  content: "";
+  background: var(--blood-bright);
+  transform: rotate(12deg);
+  box-shadow: 0 0 1rem rgba(184, 71, 85, 0.65);
+}
+
+.aftermath-card {
+  width: 100%;
+  margin: 0;
+  padding: clamp(1.5rem, 5vw, 3rem);
+}
+
+.aftermath-card > p {
+  color: #aaa6a1;
+  line-height: 1.9;
+}
+
+.aftermath-card h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.12em;
+}
+
+.aftermath-action {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.aftermath-result {
+  min-height: 3.7rem;
+  margin: 1.2rem 0;
+}
+
+.branch-room-scene {
+  justify-items: stretch;
+}
+
+.branch-room-illustration {
+  position: relative;
+  width: min(66rem, 100%);
+  min-height: 24rem;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 0 6rem #05060a;
+}
+
+.protect-route .branch-room-illustration {
+  background:
+    linear-gradient(to top, #080b12 0 20%, transparent 20%),
+    linear-gradient(135deg, #090b11, #172033 48%, #07080d);
+}
+
+.release-route .branch-room-illustration {
+  background:
+    linear-gradient(to top, #0c090f 0 20%, transparent 20%),
+    radial-gradient(circle at 50% 0, rgba(173, 91, 123, 0.2), transparent 45%),
+    linear-gradient(135deg, #0a0910, #261725 50%, #08070c);
+}
+
+.branch-room-illustration::before {
+  position: absolute;
+  right: 0;
+  bottom: 20%;
+  left: 0;
+  height: 1px;
+  content: "";
+  background: rgba(182, 154, 98, 0.18);
+}
+
+.branch-clue {
+  position: absolute;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.branch-clue-one {
+  top: 28%;
+  left: 11%;
+}
+
+.branch-clue-two {
+  top: 18%;
+  left: 45%;
+}
+
+.branch-clue-three {
+  right: 12%;
+  bottom: 24%;
+}
+
+.branch-object {
+  position: relative;
+  display: block;
+}
+
+/* 無字公堂：木尺、雙面供詞、判印。 */
+.protect-route .branch-clue-one .branch-object {
+  width: 12rem;
+  height: 1.2rem;
+  border: 1px solid #766548;
+  background: linear-gradient(100deg, #392c1e 48%, #0b0d13 49% 52%, #4a3925 53%);
+  transform: rotate(-8deg);
+  box-shadow: 0 0 2rem rgba(182, 154, 98, 0.2);
+}
+
+.protect-route .branch-clue-two .branch-object {
+  width: 7rem;
+  height: 9rem;
+  border: 1px solid #857a67;
+  background: #aaa087;
+  transform: rotate(3deg);
+  box-shadow: -1.2rem 0.8rem 0 #706a5e, 0 1rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+.protect-route .branch-clue-three .branch-object {
+  width: 5.5rem;
+  height: 5.5rem;
+  border: 0.45rem double #77414b;
+  background: #1b1118;
+  transform: rotate(7deg);
+  box-shadow: 0 0 2.5rem rgba(184, 71, 85, 0.25);
+}
+
+/* 繫念長廊：紙花、家書、盛著月光的空碗。 */
+.release-route .branch-clue-one .branch-object {
+  width: 7rem;
+  height: 7rem;
+  background: radial-gradient(circle, #c1a8ae 0 16%, transparent 17%),
+    conic-gradient(from 20deg, #88727c, #c1a8ae, #76616d, #c1a8ae, #88727c);
+  clip-path: polygon(50% 0, 64% 29%, 98% 22%, 75% 50%, 98% 78%, 64% 70%, 50% 100%, 36% 70%, 2% 78%, 25% 50%, 2% 22%, 36% 29%);
+  opacity: 0.78;
+  filter: drop-shadow(0 0 1.5rem rgba(173, 91, 123, 0.38));
+}
+
+.release-route .branch-clue-two .branch-object {
+  width: 7rem;
+  height: 9rem;
+  border: 1px solid #9a8779;
+  background: linear-gradient(155deg, #b3a38e, #7d6d65);
+  transform: rotate(-4deg);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+.release-route .branch-clue-three .branch-object {
+  width: 9rem;
+  height: 4rem;
+  border-right: 0.4rem double #80684c;
+  border-bottom: 0.7rem double #80684c;
+  border-left: 0.4rem double #80684c;
+  border-radius: 0 0 50% 50%;
+  background: radial-gradient(ellipse at 50% 0, #d6ced8, #5c5369 45%, #17141d 48%);
+  box-shadow: 0 0 2.5rem rgba(216, 206, 216, 0.28);
+}
+
+.branch-clue:hover .clue-label,
+.branch-clue:focus-visible .clue-label,
+.branch-clue.found .clue-label {
+  opacity: 1;
+}
+
+.branch-clue.found {
+  filter: drop-shadow(0 0 0.8rem rgba(216, 183, 97, 0.6));
+}
+
+.branch-story-card {
+  margin-top: -2rem;
+}
+
+.branch-story-card .primary-button {
+  margin-top: 1rem;
+}
+
+.primary-button[hidden] {
+  display: none;
+}
+
 .ending-scene {
   justify-items: center;
   width: min(48rem, 100%);
@@ -969,6 +1242,31 @@ blockquote {
 
   .choice-scene {
     grid-template-columns: 1fr;
+  }
+
+  .aftermath-scene {
+    grid-template-columns: 1fr;
+  }
+
+  .aftermath-mark {
+    height: 14rem;
+  }
+
+  .aftermath-mark.protect-route::before {
+    top: 3rem;
+  }
+
+  .aftermath-mark.protect-route::after {
+    top: -2rem;
+  }
+
+  .aftermath-mark.release-route::before {
+    top: 4rem;
+  }
+
+  .aftermath-mark.release-route::after {
+    top: -3rem;
+    height: 9rem;
   }
 
   .shadow-portrait {
@@ -1058,6 +1356,51 @@ blockquote {
     min-height: 31rem;
   }
 
+  .branch-room-illustration {
+    min-height: 32rem;
+  }
+
+  .branch-clue-one {
+    top: 14%;
+    left: 8%;
+  }
+
+  .branch-clue-two {
+    top: 40%;
+    right: 8%;
+    left: auto;
+  }
+
+  .branch-clue-three {
+    right: auto;
+    bottom: 18%;
+    left: 16%;
+  }
+
+  .protect-route .branch-clue-one .branch-object {
+    width: 9rem;
+  }
+
+  .protect-route .branch-clue-two .branch-object,
+  .release-route .branch-clue-two .branch-object {
+    width: 5rem;
+    height: 7rem;
+  }
+
+  .protect-route .branch-clue-three .branch-object {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .release-route .branch-clue-one .branch-object {
+    width: 5.5rem;
+    height: 5.5rem;
+  }
+
+  .release-route .branch-clue-three .branch-object {
+    width: 7rem;
+  }
+
   .clue-window {
     top: 7%;
     left: 8%;
@@ -1093,6 +1436,10 @@ blockquote {
 
   .story-card {
     margin-top: -1rem;
+  }
+
+  .aftermath-card {
+    margin-top: 0;
   }
 
   .choice-card h2 {
